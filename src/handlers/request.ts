@@ -25,7 +25,6 @@ export async function requestHandler(context: RequestHandlerContext, next: () =>
         const isJsonRequest = contentType.includes('application/json');
         
         if (isJsonRequest) {
-            // Normal JSON request - skip processing and let it pass through
             await next();
             return;
         }
