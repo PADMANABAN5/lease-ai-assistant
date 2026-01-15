@@ -1,5 +1,5 @@
-const { getDB } = require("../config/db");
-const { ObjectId } = require("mongodb");
+import { getDB } from "../config/db";
+import { ObjectId } from "mongodb";
 
 const COLLECTION = "leases";
 
@@ -8,7 +8,7 @@ export class LeaseModel {
 
   // GET COMPLETE LEASE VIEW
   static async getByIdFull(lease_id: string, user: { organization_id?: string, user_id?: string }) {
-    const matchQuery: { _id: string, organization_id?: string, user_id?: string } = { _id: lease_id };
+    const matchQuery: { _id: string, organization_id?: ObjectId, user_id?: ObjectId } = { _id: lease_id };
 
     if (user.organization_id) {
       matchQuery.organization_id = new ObjectId(user.organization_id);
@@ -68,7 +68,8 @@ export class LeaseModel {
       },
     ];
 
-    const result = await getDB()
+    const db = await getDB();
+    const result = await db
       .collection(COLLECTION)
       .aggregate(pipeline)
       .toArray();
@@ -76,5 +77,3 @@ export class LeaseModel {
     return result[0] || null;
   }
 }
-
-module.exports = LeaseModel;

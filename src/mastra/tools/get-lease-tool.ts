@@ -11,8 +11,11 @@ export const leaseInformationTool = createTool({
     prompt: z.string().describe('User question or prompt that needs to be answered'),
   }),
   outputSchema: z.object({ leaseInformation: z.any() }).describe(`The current user's lease and other documents`),
-  execute: async ({ context }) => {
-    const leaseInformation = await LeaseModel.getByIdFull(context.lease_id, context.user);
+  execute: async ({ context, runtimeContext }) => {
+    const user_id: string = runtimeContext.get("user_id");
+    const lease_id: string = runtimeContext.get("lease_id");
+    const organization_id: string = runtimeContext.get("organization_id");
+    const leaseInformation = await LeaseModel.getByIdFull(lease_id, {organization_id, user_id});
     return { leaseInformation: leaseInformation || {} };
   },
 });
