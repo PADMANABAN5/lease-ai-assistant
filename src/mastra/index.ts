@@ -5,6 +5,9 @@ import { LibSQLStore } from '@mastra/libsql';
 import { requestHandler } from '../handlers/request';
 import { leaseAgent } from './agents/lease-assistant';
 export const mastra = new Mastra({
+   bundler: {
+     externals: ["kerberos", "@mongodb-js/zstd", "@aws-sdk/credential-providers", "snappy", "socks", "aws4", "mongodb-client-encryption"],
+   },
   agents: { leaseAgent },
   storage: new LibSQLStore({
     url: ":memory:",
