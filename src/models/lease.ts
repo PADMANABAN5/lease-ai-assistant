@@ -1,19 +1,47 @@
 import { getDB } from "../config/db";
 import { ObjectId } from "mongodb";
+import { logger } from "../utils/logger";
 
 const COLLECTION = "leases";
 
 export class LeaseModel {
-  
-
   // GET COMPLETE LEASE VIEW
   static async getByIdFull(lease_id: string, user: { organization_id?: string, user_id?: string }) {
-    const matchQuery: { _id: string, organization_id?: ObjectId, user_id?: ObjectId } = { _id: lease_id };
+    const normalizeId = (value?: string) => {
+      const trimmed = value?.trim();
+      if (!trimmed) return undefined;
+      const lowered = trimmed.toLowerCase();
+      if (lowered === "null" || lowered === "undefined") return undefined;
+      return trimmed;
+    };
 
-    if (user.organization_id) {
-      matchQuery.organization_id = new ObjectId(user.organization_id);
-    } else {
-      matchQuery.user_id = new ObjectId(user.user_id);
+    const normalizedLeaseId = normalizeId(lease_id);
+    const normalizedOrgId = normalizeId(user.organization_id);
+    const normalizedUserId = normalizeId(user.user_id);
+
+    if (!normalizedLeaseId || !ObjectId.isValid(normalizedLeaseId)) {
+      logger.error(`Invalid lease_id: ${lease_id}`);
+      return null;
+    }
+    if (normalizedOrgId && !ObjectId.isValid(normalizedOrgId)) {
+      logger.error(`Invalid organization_id: ${user.organization_id}`);
+      return null;
+    }
+    if (!normalizedOrgId) {
+      if (!normalizedUserId || !ObjectId.isValid(normalizedUserId)) {
+        logger.error(`Invalid user_id: ${user.user_id}`);
+        return null;
+      }
+    }
+
+    const matchQuery: { _id: ObjectId; organization_id?: ObjectId; user_id?: ObjectId } = {
+      _id: new ObjectId(normalizedLeaseId),
+    };
+
+    if (normalizedOrgId) {
+      matchQuery.organization_id = new ObjectId(normalizedOrgId);
+    } else if (normalizedUserId) {
+      matchQuery.user_id = new ObjectId(normalizedUserId);
     }
 
     const pipeline = [

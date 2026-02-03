@@ -2,6 +2,7 @@
 import { Mastra } from '@mastra/core/mastra';
 import { PinoLogger } from '@mastra/loggers';
 import { LibSQLStore } from '@mastra/libsql';
+import { corsHandler } from '../handlers/cors';
 import { requestHandler } from '../handlers/request';
 import { leaseAgent } from './agents/lease-assistant';
 export const mastra = new Mastra({
@@ -13,6 +14,7 @@ export const mastra = new Mastra({
     url: ":memory:",
   }),
   serverMiddleware: [
+    { handler: corsHandler, path: "/api/agents/leaseAgent/stream" },
     {handler: requestHandler, path: "/api/agents/leaseAgent/stream"},
   ],
   logger: new PinoLogger({
