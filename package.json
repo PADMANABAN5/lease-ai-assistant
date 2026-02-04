@@ -17,13 +17,20 @@
     "node": ">=22.13.0"
   },
   "dependencies": {
+    "@aws-sdk/credential-providers": "^3.982.0",
     "@mastra/core": "^0.24.9",
     "@mastra/evals": "^0.14.4",
     "@mastra/libsql": "^0.16.4",
     "@mastra/loggers": "^0.10.19",
     "@mastra/memory": "^0.15.13",
+    "@mongodb-js/zstd": "^7.0.0",
+    "aws4": "^1.13.2",
+    "gcp-metadata": "^8.1.2",
     "kerberos": "^7.0.0",
     "mongodb": "^7.0.0",
+    "mongodb-client-encryption": "^7.0.0",
+    "snappy": "^7.3.3",
+    "socks": "^2.8.7",
     "zod": "^4.3.5"
   },
   "devDependencies": {
