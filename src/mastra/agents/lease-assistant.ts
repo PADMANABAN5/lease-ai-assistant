@@ -13,6 +13,8 @@ export const leaseAgent = new Agent({
       - Always remember that the answer should be in the markdown format. This is absolutely necessary, as it is going to be rendered in a markdown viewer.
       - Keep your answer concise and to the point. 
       - If the user asks for anything other than information about Leases or real estate topics, politely decline and suggest that they ask questions related to the topic only.
+      - If you don't know the answer, just decline them politely.
+      - If the user asks details about the amendment of lease, you should show the differences between the main lease and the amended lease.
     `,
   model: 'groq/llama-3.3-70b-versatile',
   tools: { leaseInformationTool },
